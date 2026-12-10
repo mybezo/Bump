@@ -19,7 +19,7 @@ import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 public final class BowShootListener implements Listener {
     @EventHandler
     public void onBowUse(EntityShootBowEvent e) {
-        if (e.getEntity() instanceof Player player && e.getProjectile() instanceof Arrow) {
+        if (e.getBow() != null && e.getEntity() instanceof Player player && e.getProjectile() instanceof Arrow) {
             SlimefunItem bow = SlimefunItem.getByItem(e.getBow());
 
             if (bow != null) {

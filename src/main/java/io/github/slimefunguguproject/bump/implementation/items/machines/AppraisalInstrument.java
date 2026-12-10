@@ -1,6 +1,7 @@
 package io.github.slimefunguguproject.bump.implementation.items.machines;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.bukkit.Location;
@@ -129,6 +130,12 @@ public final class AppraisalInstrument extends SimpleMenuBlock {
 
         // Check current appraise type
         AppraiseType type = getCurrentType(blockMenu.getLocation());
+        if (type == null) {
+            // no appraise type is registered, e.g. because of a broken appraise-types.yml
+            Bump.getLocalization().sendMessage(p, "machine.appraisal.not-accepted");
+            BumpSound.APPRAISAL_INSTRUMENT_FAIL.playFor(p);
+            return;
+        }
         if (!type.hasPermission(p)) {
             Bump.getLocalization().sendMessage(p, "no-permission");
             BumpSound.APPRAISAL_INSTRUMENT_FAIL.playFor(p);
@@ -162,6 +169,9 @@ public final class AppraisalInstrument extends SimpleMenuBlock {
     @ParametersAreNonnullByDefault
     private void updateSelector(BlockMenu menu, Location l) {
         AppraiseType type = getCurrentType(l);
+        if (type == null) {
+            return;
+        }
         menu.replaceExistingItem(APPRAISE_TYPE_SLOT, GuiItems.appraiseTypeSelector(type));
         menu.addMenuClickHandler(APPRAISE_TYPE_SLOT, (player, slot, itemStack, clickAction) -> {
             openSelector(player, menu, l);
@@ -169,7 +179,7 @@ public final class AppraisalInstrument extends SimpleMenuBlock {
         });
     }
 
-    @Nonnull
+    @Nullable
     private AppraiseType getCurrentType(@Nonnull Location loc) {
         String current = BlockStorage.getLocationInfo(loc, APPRAISE_TYPE_KEY);
         AppraiseType type = null;
@@ -181,7 +191,8 @@ public final class AppraisalInstrument extends SimpleMenuBlock {
         }
 
         if (type == null) {
-            type = Bump.getRegistry().getAppraiseTypes().iterator().next();
+            // the default is the first registered type, there may be none
+            type = Bump.getRegistry().getAppraiseTypes().stream().findFirst().orElse(null);
         }
         return type;
     }

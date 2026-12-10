@@ -270,7 +270,8 @@ public class AppraiseType {
 
         Preconditions.checkArgument(weight == -1 || (weight >= 0 && weight <= 100), "The weight should be -1 or between 0 and 100");
         if (weight != -1) {
-            Preconditions.checkArgument(usedPercentage + weight <= 100, "The overall weight exceeds 100");
+            // a small tolerance, because weights like 33.3 + 33.3 + 33.4 do not add up exactly in floating point
+            Preconditions.checkArgument(usedPercentage + weight <= 100 + 1e-9, "The overall weight exceeds 100");
         }
 
         AppraiseAttribute attr = new AppraiseAttribute(attribute, min, max, weight);
@@ -409,7 +410,7 @@ public class AppraiseType {
             .collect(Collectors.toSet());
 
         // check percentage
-        if (usedPercentage < 100 && noWeightAttributes.isEmpty()) {
+        if (usedPercentage < 100 - 1e-9 && noWeightAttributes.isEmpty()) {
             throw new IllegalArgumentException("Used percentage is less than 100");
         }
 

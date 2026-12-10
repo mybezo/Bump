@@ -111,10 +111,10 @@ public final class Bump extends AbstractAddon {
         if (slimefun != null && isSCSlimefun(slimefun.getPluginVersion())
             && lang.equalsIgnoreCase(DEFAULT_LANG) && !lang.startsWith("zh-")
         ) {
-            log(Level.WARNING, "你似乎正在使用汉化版粘液科技，但未设置Bump的语言。");
-            log(Level.WARNING, "Bump是一个支持多语言的粘液附属，默认语言为英文。");
-            log(Level.WARNING, "你需要在 /plugins/Bump/config.yml 中，");
-            log(Level.WARNING, "设置 options.lang 为 zh-CN 来将Bump的语言改为简体中文。");
+            log(Level.WARNING, "You seem to be using a Chinese-localized Slimefun, but the language of Bump is not set.");
+            log(Level.WARNING, "Bump supports multiple languages, and the default language is English.");
+            log(Level.WARNING, "To change the language of Bump to Simplified Chinese,");
+            log(Level.WARNING, "set options.lang to zh-CN in /plugins/Bump/config.yml.");
         }
 
         // tags
@@ -135,7 +135,7 @@ public final class Bump extends AbstractAddon {
         ItemsSetup.setup(this);
 
         // researches setup
-        boolean enableResearch = config.getBoolean("options.enable-research", true);
+        boolean enableResearch = config.getBoolean("options.enable-researches", true);
         if (enableResearch) {
             ResearchSetup.setup();
         }

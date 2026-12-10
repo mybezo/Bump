@@ -1,11 +1,12 @@
 package io.github.slimefunguguproject.bump.core;
 
+import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -33,9 +34,11 @@ public final class BumpRegistry {
     @Getter
     private final Map<NamespacedKey, AppraiseType> appraiseTypeKeys = new HashMap<>();
     @Getter
-    private final Set<AppraiseType> appraiseTypes = new HashSet<>();
+    // in registration order: the first one is the default type of the appraisal instrument
+    private final Set<AppraiseType> appraiseTypes = new LinkedHashSet<>();
     @Getter
-    private final Map<Byte, Byte> starThresholds = new LinkedHashMap<>();
+    // highest threshold first: the first one that the result reaches decides the stars
+    private final Map<Byte, Byte> starThresholds = new TreeMap<>(Comparator.reverseOrder());
 
     // language
     @Getter

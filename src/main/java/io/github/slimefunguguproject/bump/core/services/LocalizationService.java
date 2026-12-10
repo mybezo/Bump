@@ -42,7 +42,20 @@ public final class LocalizationService extends MinecraftLocalization {
     @ParametersAreNonnullByDefault
     @Nonnull
     public String getString(String key, Object... args) {
-        return MessageFormat.format(getString(key), args);
+        return format(getString(key), args);
+    }
+
+    /**
+     * Fills the arguments into a message. A single quote is literal text in these messages (not the quoting
+     * character of {@link MessageFormat}), otherwise "don't" would lose its apostrophe and "{0}" after a quote
+     * would not be replaced.
+     */
+    @Nonnull
+    private static String format(@Nonnull String pattern, @Nonnull Object... args) {
+        if (args.length == 0) {
+            return pattern;
+        }
+        return MessageFormat.format(pattern.replace("'", "''"), args);
     }
 
     @Nonnull
@@ -123,7 +136,7 @@ public final class LocalizationService extends MinecraftLocalization {
         Preconditions.checkArgument(sender != null, "CommandSender cannot be null");
         Preconditions.checkArgument(messageKey != null, "Message key cannot be null");
 
-        ChatUtil.send(sender, MessageFormat.format(getString("messages." + messageKey), args));
+        ChatUtil.send(sender, format(getString("messages." + messageKey), args));
     }
 
     @ParametersAreNonnullByDefault
@@ -131,7 +144,7 @@ public final class LocalizationService extends MinecraftLocalization {
         Preconditions.checkArgument(p != null, "Player cannot be null");
         Preconditions.checkArgument(messageKey != null, "Message key cannot be null");
 
-        String message = MessageFormat.format(getString("messages." + messageKey), args);
+        String message = format(getString("messages." + messageKey), args);
 
         BaseComponent[] components = TextComponent.fromLegacyText(ChatUtil.color(message));
         p.spigot().sendMessage(ChatMessageType.ACTION_BAR, components);
@@ -142,7 +155,7 @@ public final class LocalizationService extends MinecraftLocalization {
         Preconditions.checkArgument(level != null, "Log level cannot be null");
         Preconditions.checkArgument(key != null, "Key cannot be null");
 
-        String message = MessageFormat.format(getString("console." + key), args);
+        String message = format(getString("console." + key), args);
 
         Bump.log(level, message);
     }

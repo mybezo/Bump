@@ -39,7 +39,8 @@ public class SoulSword extends SimpleSlimefunItem<ItemUseHandler> {
         return e -> {
             Player p = e.getPlayer();
             double health = p.getHealth();
-            double maxHealth = p.getAttribute(Attributes.get("max_health")).getBaseValue();
+            // the real maximum, with the modifiers (health boost, armor, ...) and not only the base value
+            double maxHealth = p.getAttribute(Attributes.get("max_health")).getValue();
             int foodLevel = p.getFoodLevel();
 
             if (maxHealth <= health) {

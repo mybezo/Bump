@@ -52,7 +52,10 @@ public final class WeaponProjectileTask implements Runnable {
      */
     public static void track(@Nonnull Projectile projectile) {
         Preconditions.checkArgument(projectile != null, "Projectile cannot not be null.");
-        Preconditions.checkState(instance != null, "The task instance cannot be null.");
+        // the task is not running when projectile-duration is 0, the projectiles are not removed then
+        if (instance == null) {
+            return;
+        }
         instance.trackProjectile(projectile);
     }
 

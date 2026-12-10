@@ -2,7 +2,7 @@
 
 # Bump
 
-- [简体中文](/README-zh-CN.md)
+- [简体中文 (Simplified Chinese)](/README-zh-CN.md)
 
 Author: bxx2004
 
@@ -21,7 +21,7 @@ Bump 2.0 is refactored by @ybw0014, and maintained by @ybw0014 and @haiman233. I
 Minecraft version: 1.16 and above  
 Slimefun version: RC-30 and above
 
-Click the image below to download：
+Click the image below to download:
 
 [![Buils Status](https://builds.guizhanss.com/f/SlimefunGuguProject/Bump/main/badge.svg)](https://builds.guizhanss.com/SlimefunGuguProject/Bump/main)
 
@@ -43,7 +43,7 @@ https://www.mcbbs.net/thread-1125935-1-1.html
 
 ### Supported languages
 
-We support these languages：
+We support these languages:
 
 - `en-US` English (United States)
   - Thanks @UniverseNetwork for English translation

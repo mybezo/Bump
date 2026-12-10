@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
+import java.util.Locale;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -13,7 +13,9 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -100,8 +102,17 @@ public final class AppraiseResult {
                 // Check if the material is applicable for slot
                 BumpTag tag = BumpTag.getTag(slot.name() + "_SLOT");
                 if (tag.isTagged(material)) {
+                    String slotName = slot == EquipmentSlot.HAND ? "mainhand"
+                        : slot == EquipmentSlot.OFF_HAND ? "offhand" : slot.name().toLowerCase(Locale.ROOT);
+                    EquipmentSlotGroup group = EquipmentSlotGroup.getByName(slotName);
+                    if (group == null) {
+                        continue;
+                    }
+                    // key format: <appraise type key>/<attribute>/<slot>, parsed back by AttributeGrindstone
+                    NamespacedKey modKey = new NamespacedKey(Bump.getInstance(),
+                        appraiseType.getKey().getKey() + "/" + attr.getKey().getKey() + "/" + slotName);
                     meta.addAttributeModifier(attr,
-                        new AttributeModifier(UUID.randomUUID(), appraiseType.getKey().toString(), entry.getValue(), AppraiseUtils.getOperation(attr), slot)
+                        new AttributeModifier(modKey, entry.getValue(), AppraiseUtils.getOperation(attr), group)
                     );
                 }
             }

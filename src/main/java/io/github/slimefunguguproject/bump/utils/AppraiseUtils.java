@@ -96,8 +96,10 @@ public final class AppraiseUtils {
     public static AttributeModifier.Operation getOperation(@Nonnull Attribute attribute) {
         Preconditions.checkArgument(attribute != null, "Attribute cannot be null");
 
-        return switch (attribute) {
-            case GENERIC_MOVEMENT_SPEED, HORSE_JUMP_STRENGTH -> AttributeModifier.Operation.ADD_SCALAR;
+        String name = attribute.getKey().getKey();
+        return switch (name) {
+            case "movement_speed", "generic.movement_speed", "jump_strength", "horse.jump_strength" ->
+                AttributeModifier.Operation.ADD_SCALAR;
             default -> AttributeModifier.Operation.ADD_NUMBER;
         };
     }

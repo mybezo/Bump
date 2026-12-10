@@ -11,7 +11,7 @@ version = 'UNOFFICIAL'
 description = 'Bump'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_16
+    sourceCompatibility = JavaVersion.VERSION_21
 }
 
 tasks.withType(JavaCompile) {
@@ -21,6 +21,10 @@ tasks.withType(JavaCompile) {
 repositories {
     mavenLocal()
     mavenCentral()
+
+    maven {
+        url = uri('https://repo.papermc.io/repository/maven-public/')
+    }
 
     maven {
         url = uri('https://hub.spigotmc.org/nexus/content/repositories/snapshots/')
@@ -40,7 +44,7 @@ dependencies {
     implementation 'dev.sefiraat:SefiLib:0.2.6'
     implementation 'org.bstats:bstats-bukkit:3.0.2'
 
-    compileOnly 'org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT'
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
     compileOnly 'io.github.Slimefun:Slimefun4:RC-37'
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 }
@@ -54,7 +58,7 @@ shadowJar {
 
 bukkit {
     main = 'io.github.slimefunguguproject.bump.implementation.Bump'
-    apiVersion = '1.16'
+    apiVersion = '1.21'
     authors = ['bxx2004', 'LobbyTech-MC', 'zimzaza4', 'haiman233', 'ybw0014']
     depend = ['Slimefun']
     softDepend = ['GuizhanLibPlugin']

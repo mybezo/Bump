@@ -163,7 +163,14 @@ public final class AttributeGrindstone extends SimpleMenuBlock {
                 for (Map.Entry<Attribute, AttributeModifier> entry : modifierMap.entries()) {
                     Attribute attribute = entry.getKey();
                     AttributeModifier modifier = entry.getValue();
-                    NamespacedKey key = NamespacedKey.fromString(modifier.getName(), Bump.getInstance());
+                    NamespacedKey modKey = modifier.getKey();
+                    NamespacedKey key;
+                    if (modKey.getNamespace().equals(Bump.getInstance().getName().toLowerCase(java.util.Locale.ROOT))) {
+                        String typeId = modKey.getKey().split("/")[0];
+                        key = new NamespacedKey(Bump.getInstance(), typeId);
+                    } else {
+                        key = NamespacedKey.fromString(modifier.getName(), Bump.getInstance());
+                    }
                     if (key != null && AppraiseType.getByKey(key) != null) {
                         meta.removeAttributeModifier(attribute, modifier);
                     }

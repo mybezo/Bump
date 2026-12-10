@@ -23,9 +23,11 @@ import io.github.thebusybiscuit.slimefun4.libraries.dough.data.persistent.Persis
  * to new ones.
  *
  * @author ybw0014
- * @deprecated This represents legacy quality identifiers, and will be removed soon.
+ * <p>
+ * This represents legacy quality identifiers and will be removed in the future.
+ * It is intentionally not annotated with {@code @Deprecated}, because Slimefun
+ * prints a warning on startup for every item registered from a deprecated class.
  */
-@Deprecated
 public final class LegacyAppraisalPaper extends LimitedUseItem {
 
     @ParametersAreNonnullByDefault

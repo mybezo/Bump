@@ -49,11 +49,18 @@ dependencies {
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 }
 
+jar {
+    archiveClassifier = 'plain'
+}
+
 shadowJar {
+    archiveClassifier = ''
     relocate 'net.guizhanss.guizhanlib', 'io.github.slimefunguguproject.bump.libs.guizhanlib'
     relocate 'dev.sefiraat.sefilib', 'io.github.slimefunguguproject.bump.libs.sefilib'
     relocate 'org.bstats', 'io.github.slimefunguguproject.bump.libs.bstats'
 }
+
+tasks.build.dependsOn shadowJar
 
 bukkit {
     main = 'io.github.slimefunguguproject.bump.implementation.Bump'

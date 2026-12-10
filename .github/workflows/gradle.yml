@@ -33,7 +33,7 @@ jobs:
       - name: Inspect jars
         run: |
           ls -la build/libs
-          for j in build/libs/*.jar; do echo "== $j"; unzip -l "$j" | grep -c 'libs/bstats' || true; unzip -l "$j" | grep -m3 'CustomChart' || true; done
+          for j in build/libs/*.jar; do echo "== $j"; unzip -l "$j" | awk '{print $4}' | cut -d/ -f1-5 | sort | uniq -c | sort -rn | head -25; unzip -l "$j" | grep -m3 'CustomChart' || true; done
 
       - name: Get build artifact ready
         run: mkdir staging && cp build/libs/*.jar staging

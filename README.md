@@ -2,7 +2,7 @@
 
 # Bump
 
-- [简体中文 (Simplified Chinese)](/README-zh-CN.md)
+- [Simplified Chinese](/README-zh-CN.md)
 
 Author: bxx2004
 

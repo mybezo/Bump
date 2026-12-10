@@ -53,7 +53,6 @@ shadowJar {
     relocate 'net.guizhanss.guizhanlib', 'io.github.slimefunguguproject.bump.libs.guizhanlib'
     relocate 'dev.sefiraat.sefilib', 'io.github.slimefunguguproject.bump.libs.sefilib'
     relocate 'org.bstats', 'io.github.slimefunguguproject.bump.libs.bstats'
-    minimize()
 }
 
 bukkit {
